@@ -14,6 +14,7 @@ C++ programs and lab exercises for the third-semester Data Structures and Algori
 - [Dynamic queue](Lab-Lecture%201/Dynamic%20Queue/)
 - [Stack](Lab-Lecture%201/Stack/)
 - [Dynamic stack](Lab-Lecture%201/Dynamic%20Stack/)
+- [Trees](Lab-Lecture%201/Trees/)
 
 ## Project Map
 
@@ -35,6 +36,13 @@ C++ programs and lab exercises for the third-semester Data Structures and Algori
 - Dynamic linked-list queue
 - Array-based integer and character stacks
 - Dynamic linked-list stack
+- Student examination-form waiting queue exercise
+
+### Trees
+
+- [Array-based tree exercise](Lab-Lecture%201/Trees/tree%20with%20array/)
+- [Binary search tree using linked nodes](Lab-Lecture%201/Trees/Binary%20Search%20Tree/Using%20LinkedList/)
+- Tree traversal and representation notes
 
 ### Assignments
 
@@ -66,52 +74,15 @@ Compile one source file at a time. Header files contain class implementations an
 - A C++ compiler with C++11 or later support
 - A terminal or IDE for compiling and running the exercises
 
-## Audit Status
+## Build Notes
 
-Audit performed on October 21, 2026. No source-code changes were made during the audit. The assignment programs and built-in conversion examples pass syntax and smoke checks. The following issues still need code fixes:
+Exercises are at different stages of development. Compile each `.cpp` program independently with its required headers. The current Tree examples need fixes before building:
 
-### Build blockers
+- `Trees/tree with array/Tree.cpp` calls `SetLeftChild` and `SetRightChild` with `tree`, but the array is named `treearr`; use the declared array name consistently.
+- `Trees/Binary Search Tree/Using LinkedList/TreeNode.h` uses the undeclared identifier `o` for default child pointers; use a null pointer value such as `0`.
+- `BST-LinkedList.h` needs template arguments on `TreeNode` allocations and a semicolon after `ploc=0` in `searchNode`.
 
-1. `Codes By Professor/Binaray Search Algorithum.cpp` contains non-breaking-space bytes in code indentation. Replace them with ordinary ASCII spaces.
-2. `Queue/Queue_main.cpp` declares `templateQueue<int> + q(size);`. Remove the `+` so it constructs `templateQueue<int> q(size);`.
-3. `Doubly Linked List/DLinkedList main.cpp` includes `DNode.h` directly and indirectly. Add an include guard to `DNode.h` or remove the duplicate include.
-4. `Stack/Char_Stack_Header.h` has non-breaking spaces, a `CharStack`/`charStack` naming mismatch, a member named `top` that conflicts with `top()`, missing string support, malformed expressions, and inconsistent `Push`/`Pop`/`TOP` names. Normalize the class API and complete the conversion function.
-
-### Linked-list and circular-list defects
-
-1. `Linked List/LinkedList_Header.h` creates a node in `insertAfter` but never assigns `curr->next = newNode`. Link the node before returning.
-2. `insertSorted` allocates `newNode` before cases that call another insertion method, causing leaks. Allocate only in the middle-insertion case.
-3. `insertSorted` can dereference `curr` when the new value equals the tail value. Handle equality and stop the traversal before `curr` becomes null.
-4. `Circular Linked List/CLinkedList.h` declares several methods without definitions and has no destructor. Implement every declared operation, free all nodes, and add a circular-list traversal guard.
-5. Circular `insertAfter` reports a missing value incorrectly when traversal stops at the last node. Test the value after completing one full cycle, independently of `curr->next`.
-6. Add include guards to every reusable node/list header. The project currently has 21 headers and several can be included more than once.
-
-### Doubly-linked-list defects
-
-1. `insertAtTail` assigns `head=tail=0` for an empty list instead of assigning the new node. Use `head=tail=newNode`.
-2. `insertBefore` treats a matching tail value as `insertAtTail`, which places the new node after the target. Handle the tail like any other target or insert directly before it.
-3. `reverseTriverseList` is declared but not implemented. Define it or remove the declaration.
-4. The current driver only prints menu labels and does not execute list operations. Add the input loop and dispatch each menu choice.
-
-### Stack and queue safety
-
-1. The older `Stack/head.h` implementation has a `top` field/function collision and should use one consistent name and capitalization scheme.
-2. Dynamic stack and queue classes own raw pointers but have compiler-generated copy operations. Delete copying or implement deep copy to prevent double-free errors.
-3. Validate sizes before allocation. Zero or negative queue/stack sizes can cause invalid allocation or modulo-by-zero behavior.
-4. Check `cin` after every numeric read. Clear the stream and discard invalid input so menu loops cannot repeat forever on bad input.
-
-### Expression conversion limitations
-
-1. The assignment converter treats each alphanumeric character as one operand, so names such as `value10` and multi-digit numbers are not parsed as single operands. Tokenize operands if multi-character expressions are required.
-2. Reject unsupported characters and report mismatched parentheses instead of silently producing output.
-3. Use `isalnum(static_cast<unsigned char>(current))` to avoid undefined behavior for signed non-ASCII characters.
-
-### Project hygiene
-
-- Generated `.exe` and `.gch` files are ignored by `.gitignore`; do not commit them.
-- Variable-length arrays used by some exercises are not standard C++. Prefer `std::vector` or managed dynamic storage for portable C++11 builds.
-- Several folders contain duplicate implementations of the same data structure. Keep one canonical implementation per structure and make demos include it.
-- Empty legacy folders and removed examples are not listed in the navigation above.
+The student examination-form queue program currently passes a C++11 syntax check. Generated `.exe` and `.gch` files are ignored by `.gitignore` and should not be committed.
 
 ## Repository
 

@@ -1,0 +1,13 @@
+NNumber of nodes = 2^(h+1) - 1, where h is the height of the tree.
+--Breath First Traversal___________Array
+--Depth First Traversal____________Linked 
+MOve from extreame left to extream right levels
+                    Parent INdex
+    L.C= (PI*2)+1
+    R.C= ( PI*2)+2
+
+
+
+
+ difference between array and pointer?
+        
